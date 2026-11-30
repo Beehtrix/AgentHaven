@@ -83,3 +83,9 @@ Check that AgentHaven is enabled in Cursor's MCP settings. The
 [Cursor MCP documentation](https://cursor.com/docs/mcp) lists prompt support.
 If AgentHaven's prompts do not appear in your client, ask in plain language,
 such as asking the agent to use AgentHaven to find the next task.
+
+## Without MCP
+
+Any agent that can read and append files can use the same board through
+WORKBOARD.md. See the [command reference](workboard.md) for setup, examples and
+real success/refusal messages.
