@@ -42,16 +42,20 @@ appears on this page, so GitHub secret scanning has nothing to flag.
 |---|---|
 | GitHub token | one of the `ghp_`, `gho_`, `ghu_`, `ghs_`, `ghr_` prefixes plus 30 or more alphanumerics, or `github_pat_` plus 40 or more characters |
 | Bitbucket API token | the documented `ATAT` header, then 171 characters, an equals sign and 8 hexadecimal digits |
+| JFrog Artifactory credential | prefix `AKCp` or `cmVmd` followed by 69 or 59 alphanumeric characters |
 | GitLab token | prefix `glpat-` followed by 20 or more characters |
 | GitLab CI job token | an optional short instance prefix, then `glcbt-` and either three dot-separated segments or a long opaque body; requires an uppercase letter |
 | GitLab runner authentication token | prefix `glrt-` or `glrtr-` followed by a bounded opaque body |
 | GitLab pipeline trigger token | prefix `glptt-` followed by a bounded opaque body with at least one uppercase letter |
 | GitLab deploy token | prefix `gldt-` followed by a bounded opaque body with at least one uppercase letter |
+| GitLab legacy runner registration token | prefix `GR1348941` followed by 20 alphanumeric, underscore or hyphen characters |
+| GitLab session cookie | the `_gitlab_session=` assignment followed by 20 or more cookie-safe characters |
 | Azure DevOps PAT | 75 alphanumerics, the literal marker `AZDO`, then 5 more alphanumerics |
 | SonarQube API token | one of the `squ_`, `sqa_`, `sqp_` prefixes followed by 40 lowercase hexadecimal digits |
 | Docker Hub access token | prefix `dckr_pat_` or `dckr_oat_` followed by 27 or more characters with at least one uppercase letter |
 | npm token | prefix `npm_` followed by exactly 36 alphanumerics |
 | PyPI token | prefix `pypi-` followed by 85 or more base64url characters |
+| RubyGems API key | prefix `rubygems_` followed by exactly 48 hexadecimal digits |
 
 ## Cloud, infrastructure and observability
 
@@ -73,10 +77,17 @@ appears on this page, so GitHub secret scanning has nothing to flag.
 | Grafana service account token | prefix `glsa_`, 32 alphanumerics, an underscore and 8 hexadecimal digits |
 | Tailscale key | prefix `tskey-`, a type word (`api`, `auth`, `client`, `scim` or `webhook`), then two hyphen-separated segments, the last containing an uppercase letter |
 | 1Password service account token | prefix `ops_eyJ` followed by a long bounded base64 payload and up to three padding characters |
+| 1Password Secret Key | prefix `A3-` followed by grouped uppercase letters and digits separated by hyphens |
 | Sentry organization token | prefix `sntrys_eyJ`, a bounded base64 JSON payload, an underscore and 43 base64 characters |
+| Sentry user token | prefix `sntryu_` followed by exactly 64 lowercase hexadecimal digits |
 | PostHog private token | prefix `phx_` or `phs_` with 48 or more base57 characters, or `pha_` or `phr_` with 44 or more; the payload must not look like an ordinary lowercase identifier |
 | Linear API key | prefix `lin_api_` followed by exactly 40 alphanumerics |
 | Notion integration token | prefix `ntn_`, 11 digits, then 35 alphanumerics |
+| Dynatrace API token | prefix `dt0` plus one letter and two digits, separated components of 24 and 64 uppercase alphanumeric characters |
+| Heroku API key v2 | prefix `HRKU-AA` followed by 58 alphanumeric, underscore or hyphen characters |
+| Inngest signing key | prefix `signkey-` followed by `prod`, `test` or `dev`, a hyphen, and exactly 64 hexadecimal digits |
+| Mapbox secret token | prefix `sk.` followed by a JWT-like payload and a final dot-separated segment |
+| OpenShift user token | prefix `sha256~` followed by exactly 43 alphanumeric, underscore or hyphen characters |
 
 ## Chat, webhooks, email and work tools
 
@@ -90,6 +101,10 @@ appears on this page, so GitHub secret scanning has nothing to flag.
 | Slack incoming webhook URL | a `hooks.slack.com` or `hooks.slack-gov.com` `/services/` URL with three path segments: a `T`/`E` ID, a `B` ID and a long token |
 | SendGrid key | prefix `SG.`, 22 characters, a dot and 43 characters |
 | Resend API key | prefix `re_` followed by 24 or more characters with at least one uppercase letter |
+| Brevo API key | prefix `xkeysib-` followed by 64 hexadecimal digits, a hyphen and 16 alphanumeric characters |
+| Postman API key | prefix `PMAK-` followed by 24 hexadecimal digits, a hyphen and 34 hexadecimal digits |
+| ReadMe API token | prefix `rdme_` followed by exactly 70 lowercase alphanumeric characters |
+| WakaTime API key | prefix `waka_` followed by a UUID-style hexadecimal value |
 
 ## Payments and commerce
 
@@ -98,16 +113,20 @@ appears on this page, so GitHub secret scanning has nothing to flag.
 | Stripe key | prefix `sk_` or `rk_`, then `live_` or `test_`, then 20 or more alphanumerics |
 | Stripe webhook secret | prefix `whsec_` followed by a bounded run of 20–128 alphanumerics |
 | Shopify token | one of the `shpat_`, `shpca_`, `shppa_`, `shpss_` prefixes followed by 32 hexadecimal digits |
+| EasyPost API key | prefix `EZAK` or `EZTK` followed by exactly 54 alphanumeric characters |
+| Shippo API token | prefix `shippo_live_` or `shippo_test_` followed by exactly 40 hexadecimal digits |
 
 ## Generic: headers, passwords, keys and tokens
 
 | Kind | Shape (described in words) |
 |---|---|
 | private key | a PEM block from a `BEGIN ... PRIVATE KEY` line to its matching `END` line, or to the end of the text |
+| age identity private key | prefix `AGE-SECRET-KEY-1` followed by 58 Bech32-style characters |
+| OpenPGP private key | an ASCII-armored private-key block |
 | JWT | three base64url segments separated by dots, the first two starting with `eyJ` |
 | HTTP cookie header | a `Cookie:` or `Set-Cookie:` line containing at least one `name=value` pair; Guard keeps the header name and removes the value |
-| authorization token | an `Authorization:` header using `Bearer`, `Token` or `Basic` followed by a value, even a short one |
-| password | an assignment (with `:` or `=`) to a name such as `password`, `passwd`, `pwd`, `secret`, `api_key`, `access_token`, `auth_token` or `client_secret`, with a quoted or bare value of at least 6 characters; it also matches inside names like `DB_PASSWORD` |
+| authorization token | an `Authorization:` header using `Bearer`, `Token`, `Basic` or `ApiKey` followed by a value, even a short one |
+| password | an assignment (with `:` or `=`) to a name such as `password`, `passwd`, `pwd`, `secret`, `secret_access_key`, `secret_key`, `api_key`, `access_token`, `auth_token` or `client_secret`, with a quoted or bare value of at least 6 characters; it also matches inside names like `DB_PASSWORD` |
 | connection string password | a URI of the form `scheme://user:password@host`, where the password is the part between the colon and the `@` |
 
 ## What Guard deliberately does not redact
