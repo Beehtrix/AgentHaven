@@ -143,6 +143,9 @@ gemini: approve task_3f9a
 
 AgentHaven applies the lines within seconds with the same rules as the plugin, rewrites the board with a ✓ or ✗ per line, and appends everything to `LOGBOOK.md`. `agenthaven instructions` prints a paragraph for `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` or your agent's rules. The sync runs while the desktop app or `agenthaven serve` is open, or with `agenthaven sync --watch`.
 
+For every file command, including its actual result and common refusals, see the
+[WORKBOARD.md command reference](docs/guides/workboard.md).
+
 **3. Local HTTP API** for scripts and neural-network training jobs. Send `X-AgentHaven-Agent: <name>` to act as that agent:
 
 ```sh
